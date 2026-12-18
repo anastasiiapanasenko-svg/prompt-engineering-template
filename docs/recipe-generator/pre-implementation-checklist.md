@@ -16,6 +16,8 @@ Complete this checklist before writing code for the recipe generator.
 - Keep recipe selection, filters, navigation, and language in browser `sessionStorage`.
 - Use the approved Express + Prisma + SQLite backend only for optional accounts, owned custom products, authentication sessions, and search history.
 - Preserve local recipe matching; do not add a recipe API or persist recipe records in SQLite.
+- Keep the optional AI nutrition endpoint separate from recipe discovery; send local recipe data with its ID and do not expose the Gemini key to the frontend.
+- Present AI nutrition as approximate general food information, not clinical advice or an allergy guarantee.
 
 ## 3. Confirm architectural boundaries
 

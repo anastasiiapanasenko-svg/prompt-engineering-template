@@ -8,6 +8,7 @@ import {
   recipes,
 } from '@/data/recipes'
 import { AccountPanel } from '@/features/recipe-generator/AccountPanel'
+import { NutritionAiPanel } from '@/features/recipe-generator/NutritionAiPanel'
 import {
   apiRequest,
   localizedApiErrorMessage,
@@ -185,6 +186,8 @@ export function HomePage() {
             </p>
           </div>
         </header>
+
+        <NutritionAiPanel recipes={recipes} language={language} />
 
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
           <Card className="border border-amber-500/20 bg-[#1e100a]/35 text-[#fef3c7] shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] backdrop-blur-xl">

@@ -33,6 +33,49 @@ after(async () => {
   await prisma.$disconnect()
 })
 
+test('rejects invalid nutrition analysis input before calling Gemini', async () => {
+  const origin = process.env.APP_ORIGIN ?? 'http://localhost:5174'
+  const response = await fetch(`${baseUrl}/api/ai/analyze-nutrition`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', origin },
+    body: JSON.stringify({
+      scenario: 'ingredients',
+      ingredients: [{ name: 'Rice', grams: 0 }],
+      metrics: [],
+    }),
+  })
+
+  assert.equal(response.status, 400)
+  const body = (await response.json()) as { error: string; details: unknown[] }
+  assert.equal(body.error, 'Invalid nutrition analysis request.')
+  assert.ok(body.details.length > 0)
+})
+
+test('reports an unconfigured Gemini key without calling the provider', async () => {
+  const origin = process.env.APP_ORIGIN ?? 'http://localhost:5174'
+  const apiKey = process.env.GEMINI_API_KEY
+  delete process.env.GEMINI_API_KEY
+
+  try {
+    const response = await fetch(`${baseUrl}/api/ai/analyze-nutrition`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin },
+      body: JSON.stringify({
+        scenario: 'ingredients',
+        ingredients: [{ name: 'Rice', grams: 100 }],
+        metrics: ['calories'],
+      }),
+    })
+
+    assert.equal(response.status, 503)
+    assert.deepEqual(await response.json(), {
+      error: 'Nutrition AI is not configured on this server.',
+    })
+  } finally {
+    if (apiKey !== undefined) process.env.GEMINI_API_KEY = apiKey
+  }
+})
+
 test('registers users, protects data, and isolates owned resources', async () => {
   const email = `test-${randomUUID()}@example.test`
   const origin = process.env.APP_ORIGIN ?? 'http://localhost:5174'

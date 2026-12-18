@@ -22,6 +22,20 @@
 | TC-H-16 | Select “Strawberries” or “Полуниця” in the suggestion list                 | Name and category update to the active language; category is “Fruits & Berries” / “Фрукти та ягоди.”                      |
 | TC-H-17 | Switch the app language while using the custom-product form                | Suggestion labels, category options, field labels, and Add button use the newly selected language.                        |
 
+## AI Nutritionist
+
+| ID       | Steps                                                      | Expected                                                                                               |
+| -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| TC-AI-01 | Choose a catalog recipe, select nutrition metrics, and run | Backend receives the recipe ID and local recipe details; results include only requested values and Ukrainian reasoning. |
+| TC-AI-02 | Enter several products with gram amounts                   | Calories/macros are estimated for the submitted amounts and reasoning addresses each ingredient.       |
+| TC-AI-03 | Ask a food nutrition or substitution question               | The answer is in Ukrainian and includes relevant assumptions in reasoning.                              |
+| TC-AI-04 | Change the metric checkboxes                                | Unselected metrics are not requested or displayed; tags are shown only when selected.                   |
+| TC-AI-05 | Submit an empty ingredient, non-positive grams, or no metric | UI validates locally; API rejects malformed input with a 400 response.                                |
+| TC-AI-06 | Call the endpoint without `GEMINI_API_KEY`                  | API returns a clear 503 and local recipe discovery remains usable.                                      |
+| TC-AI-07 | Run the AI benchmark against the golden dataset             | Script verifies reasoning, reports numeric MAE, and reports exact-match tag accuracy.                   |
+| TC-AI-08 | Reach the AI endpoint rate limit or receive invalid output  | API reports a recoverable error and does not return malformed or success-shaped data.                    |
+| TC-AI-09 | Use the widget with keyboard navigation and a mobile screen  | Modes, metrics, recipe selection, and ingredient inputs remain accessible and responsive.                 |
+
 ## Recipe List
 
 | ID      | Steps                                                | Expected                                                                             |

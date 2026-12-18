@@ -14,6 +14,7 @@ import { z } from 'zod'
 
 import type { Prisma, PrismaClient } from '@prisma/client'
 import { prisma } from './prisma.js'
+import { nutritionAiRouter } from './routes/nutritionAiRoutes.js'
 
 const appOrigin = new URL(
   process.env.APP_ORIGIN?.trim() || 'http://localhost:5174',
@@ -194,6 +195,8 @@ app.use('/api', (request, response, next) => {
 app.get('/api/health', (_request, response) => {
   response.json({ status: 'ok' })
 })
+
+app.use('/api/ai', nutritionAiRouter)
 
 app.post(
   '/api/auth/register',

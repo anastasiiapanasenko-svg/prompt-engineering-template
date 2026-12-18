@@ -22,6 +22,7 @@
 - SQLite persistence for accounts, custom products, and search history
 - User-owned product management and search-history viewing
 - User-owned meal plans organized by date and breakfast, lunch, or dinner
+- Optional AI estimates for recipe or ingredient nutrition, supported dietary tags, and general food-substitution questions
 - Responsive desktop and mobile experience
 - Validation, loading, empty, and error states
 
@@ -33,7 +34,7 @@
 - Saved or favorited recipes
 - Grocery purchasing or social features
 - Serving-size adjustment
-- Nutritional or medical advice
+- Personalized nutrition plans, clinical or medical advice, diagnosis, and allergy-safety guarantees
 
 ## 3. Target Users
 
@@ -84,6 +85,15 @@
 - Preserve the current ingredients and filters when returning to the list.
 - Handle missing or unavailable recipe data gracefully.
 
+### 4.4 AI Nutritionist
+
+- Show a compact AI nutritionist on Home with three modes: choose a local recipe, enter ingredients with gram amounts, or ask a general food nutrition/substitution question.
+- Let users select one or more outputs: calories, protein, fats, carbohydrates, and supported dietary tags.
+- Show the Ukrainian answer, requested nutrition values, dietary tags, and detailed per-ingredient/tag `reasoning`.
+- Treat generated nutrient values and tags as estimates; do not present clinical guidance or allergy guarantees.
+- Keep recipe data in the local frontend dataset. Send the selected recipe ID and required recipe details to the AI endpoint; do not persist recipe records in SQLite.
+- Keep `GEMINI_API_KEY` on the backend only. Limit and validate requests before sending them to Gemini.
+
 ## 5. Data Requirements
 
 Use the fixed typed recipe dataset embedded in `recipe-app-frontend/src/data/recipes.ts`. Each recipe must follow the shared `Recipe` interface and include:
@@ -124,6 +134,8 @@ Account data is stored in the SQLite database defined by `recipe-app-backend/pri
 | BR-16 | Signed-in searches must store selected ingredient names and the locally calculated match count; users may view their recent searches.     |
 | BR-17 | Signed-in users may add, list, and delete meal plans for a recipe, date, and breakfast/lunch/dinner meal type.                            |
 | BR-18 | User, product, history, meal-plan, and session records must be stored in SQLite with user-owned rows deleted when their owner is deleted. |
+| BR-19 | Users may request general AI nutrition estimates, dietary tags, and food-substitution information without changing local recipe matching or receiving medical advice. |
+| BR-20 | The AI response must include Ukrainian reasoning; the user may select which nutrition metrics and dietary tags to calculate. |
 
 ## 7. State and Persistence
 
@@ -174,6 +186,7 @@ Account data is stored in the SQLite database defined by `recipe-app-backend/pri
 - Users can follow complete recipe instructions from the details page.
 - Ingredients and filters persist while navigating between pages.
 - Recipe discovery works without an external recipe service and remains available to unauthenticated users.
+- AI nutrition analysis is optional, server-keyed, and clearly presented as estimated general food information.
 - Registered users can manage products and retrieve their own recent search history.
 - The interface is usable on mobile and desktop.
 - Invalid, empty, loading, and unavailable states are understandable.

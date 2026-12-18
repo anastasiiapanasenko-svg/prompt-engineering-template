@@ -1,4 +1,4 @@
-import type { IngredientCategory } from '@/types/recipe'
+import type { IngredientCategory, Recipe } from '@/types/recipe'
 import type { Language } from '@/lib/i18n'
 
 const apiBaseUrl = (
@@ -35,6 +35,40 @@ export interface MealPlanEntry {
   date: string
   mealType: MealType
   createdAt: string
+}
+
+export type NutritionMetric = 'calories' | 'protein' | 'fats' | 'carbs' | 'tags'
+
+export type NutritionAiRequest =
+  | {
+      scenario: 'recipe'
+      recipeId: string
+      recipe: Pick<Recipe, 'name' | 'servings'> & {
+        ingredients: Array<{ name: string; quantity: string }>
+      }
+      metrics: NutritionMetric[]
+    }
+  | {
+      scenario: 'ingredients'
+      ingredients: Array<{ name: string; grams: number }>
+      metrics: NutritionMetric[]
+    }
+  | {
+      scenario: 'question'
+      question: string
+      metrics: NutritionMetric[]
+    }
+
+export type NutritionDietaryTag = 'vegetarian' | 'vegan' | 'gluten-free'
+
+export interface NutritionAiResult {
+  answer: string
+  calories?: number
+  protein?: number
+  fats?: number
+  carbs?: number
+  tags?: NutritionDietaryTag[]
+  reasoning: string
 }
 
 export class ApiError extends Error {
@@ -110,4 +144,13 @@ export async function apiData<T>(
   }
 
   return (await response.json()) as T
+}
+
+export function analyzeNutrition(
+  request: NutritionAiRequest,
+): Promise<NutritionAiResult> {
+  return apiData<NutritionAiResult>('/ai/analyze-nutrition', {
+    method: 'POST',
+    body: JSON.stringify(request),
+  })
 }

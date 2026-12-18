@@ -1,0 +1,112 @@
+[
+  {
+    "id": "chicken-breast-cooked",
+    "ingredients": [{ "name": "cooked skinless chicken breast", "grams": 100 }],
+    "expected": {
+      "calories": 165,
+      "protein": 31.02,
+      "fats": 3.57,
+      "carbs": 0,
+      "tags": ["gluten-free"]
+    }
+  },
+  {
+    "id": "brown-rice-cooked",
+    "ingredients": [{ "name": "cooked brown rice", "grams": 100 }],
+    "expected": {
+      "calories": 123,
+      "protein": 2.74,
+      "fats": 0.97,
+      "carbs": 25.58,
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    }
+  },
+  {
+    "id": "whole-egg-boiled",
+    "ingredients": [{ "name": "hard-boiled whole egg", "grams": 100 }],
+    "expected": {
+      "calories": 155,
+      "protein": 12.58,
+      "fats": 10.61,
+      "carbs": 1.12,
+      "tags": ["vegetarian", "gluten-free"]
+    }
+  },
+  {
+    "id": "broccoli-raw",
+    "ingredients": [{ "name": "raw broccoli", "grams": 100 }],
+    "expected": {
+      "calories": 34,
+      "protein": 2.82,
+      "fats": 0.37,
+      "carbs": 6.64,
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    }
+  },
+  {
+    "id": "atlantic-salmon-cooked",
+    "ingredients": [{ "name": "cooked Atlantic salmon", "grams": 100 }],
+    "expected": {
+      "calories": 206,
+      "protein": 22.1,
+      "fats": 12.35,
+      "carbs": 0,
+      "tags": ["gluten-free"]
+    }
+  },
+  {
+    "id": "avocado-raw",
+    "ingredients": [{ "name": "raw avocado", "grams": 100 }],
+    "expected": {
+      "calories": 160,
+      "protein": 2,
+      "fats": 14.66,
+      "carbs": 8.53,
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    }
+  },
+  {
+    "id": "lentils-cooked",
+    "ingredients": [{ "name": "cooked lentils", "grams": 100 }],
+    "expected": {
+      "calories": 116,
+      "protein": 9.02,
+      "fats": 0.38,
+      "carbs": 20.13,
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    }
+  },
+  {
+    "id": "plain-nonfat-greek-yogurt",
+    "ingredients": [{ "name": "plain nonfat Greek yogurt", "grams": 100 }],
+    "expected": {
+      "calories": 59,
+      "protein": 10.19,
+      "fats": 0.39,
+      "carbs": 3.6,
+      "tags": ["vegetarian", "gluten-free"]
+    }
+  },
+  {
+    "id": "firm-tofu",
+    "ingredients": [{ "name": "plain firm tofu", "grams": 100 }],
+    "expected": {
+      "calories": 144,
+      "protein": 17.27,
+      "fats": 8.72,
+      "carbs": 2.78,
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    }
+  },
+  {
+    "id": "rolled-oats-dry",
+    "ingredients": [{ "name": "plain dry rolled oats", "grams": 100 }],
+    "expected": {
+      "calories": 379,
+      "protein": 13.15,
+      "fats": 6.52,
+      "carbs": 67.7,
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    }
+  }
+]

@@ -1,4 +1,4 @@
----
+І---
 description: Rules for UI components and glassmorphic design
 globs: "recipe-app-frontend/src/{components,features}/**/*.tsx"
 ---

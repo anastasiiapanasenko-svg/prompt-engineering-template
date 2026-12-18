@@ -14,6 +14,8 @@ flowchart LR
   List --> Details[Recipe Details]
   Details --> State
   Account[Account and Personal Products UI] --> API[Express API]
+  Nutrition[AI Nutritionist UI] --> NutritionAPI[POST /api/ai/analyze-nutrition]
+  NutritionAPI --> Gemini[Gemini API]
   Planner[Meal Planning Client] --> API
   API <--> Database[(SQLite via Prisma)]
   Matching -->|selected ingredients and match count| API
@@ -38,7 +40,9 @@ flowchart LR
 | Shared UI primitives        | Provide reusable cards, buttons, inputs, and labels                                  | `recipe-app-frontend/src/components/ui/`                              |
 | Account and product UI      | Header popover for registration/sign in, profile, personal products, recent searches | `recipe-app-frontend/src/features/recipe-generator/AccountPanel.tsx`  |
 | API client                  | Send credentialed requests and surface API errors                                    | `recipe-app-frontend/src/lib/api.ts`                                  |
+| AI nutrition UI             | Collect a scenario/metrics and render Ukrainian estimates and reasoning              | `recipe-app-frontend/src/features/recipe-generator/NutritionAiPanel.tsx` |
 | API server                  | Validate requests, authenticate sessions, enforce ownership, and persist user data   | `recipe-app-backend/src/`                                             |
+| AI nutrition service        | Call Gemini with structured JSON output and validate the response                    | `recipe-app-backend/src/services/nutritionAiService.ts`                |
 | Persistence schema          | Define users, history, custom products, meal plans, and hashed-token sessions        | `recipe-app-backend/prisma/schema.prisma`                             |
 | Meal plan API               | Store and retrieve user-owned recipe plans by date and meal type                     | `recipe-app-backend/src/`                                             |
 
@@ -68,6 +72,11 @@ The category union is `IngredientCategory`; category headings and canonical name
 5. The Recipe List displays ranked partial matches, available ingredients, and missing ingredients.
 6. Recipe Details reads the selected recipe and current language from shared state.
 7. The API authenticates users with an HttpOnly cookie and scopes every custom-product/history query to the authenticated user id.
+8. The optional nutrition widget sends a selected local recipe with its recipe ID, a weighed ingredient list, or a food question to the AI endpoint. The backend validates the request and calls Gemini; it never stores recipe records or the API key in the browser.
+
+## AI nutrition boundary
+
+`POST /api/ai/analyze-nutrition` accepts `recipe`, `ingredients`, or `question` scenarios and selected metrics (`calories`, `protein`, `fats`, `carbs`, `tags`). Local catalog recipe details accompany the recipe ID because recipes are not stored in the backend database. The API uses `GEMINI_API_KEY` and Gemini structured JSON output; generated nutrition is approximate general information, with no medical advice or allergy guarantee. The endpoint is rate-limited and does not persist requests or results.
 
 ## Matching and filtering rules
 
@@ -123,5 +132,7 @@ Recipe images use the shared `getRecipeImage` resolver from the local dataset mo
 - Invalid persisted state: discard invalid session data and continue with safe initial state.
 - Remote image failure: replace the failed image with the configured fallback.
 - API unavailable: show an account/API error while keeping local recipe search usable for visitors.
+- Gemini unavailable or unconfigured: show a recoverable AI analysis error without affecting local recipe discovery.
+- AI response: require Ukrainian `reasoning`, validate numeric results and supported dietary tags, and reject malformed provider output.
 - Invalid credentials or request data: return a clear 4xx response without exposing internal details.
 - Cross-user product/history access: return no data for another owner's records.
